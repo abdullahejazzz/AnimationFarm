@@ -8,14 +8,7 @@ const { drawBarChart } = await import('../factory/shared/explainer-engine/core/r
 function written(items, options, progress = 2) {
   const texts = [];
   const ctx = new Proxy({}, { get: () => () => {}, set: () => true });
-  drawBarChart(
-    ctx,
-    { drawText: (text) => texts.push(text) },
-    { x: 0, y: 0, w: 600, h: 300 },
-    items,
-    progress,
-    options,
-  );
+  drawBarChart(ctx, { drawText: (text) => texts.push(text) }, { x: 0, y: 0, w: 600, h: 300 }, items, progress, options);
   return texts;
 }
 
