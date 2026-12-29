@@ -183,6 +183,9 @@ export async function renderExplainer({
           "aac",
           "-b:a",
           "192k",
+          // Pad short recordings with silence so the picture always sets the end.
+          "-af",
+          "apad",
           "-shortest",
           "-movflags",
           "+faststart",
